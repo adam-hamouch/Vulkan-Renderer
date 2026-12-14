@@ -90,7 +90,7 @@ public:
     float x, y, z, w;
 
     Quaternion() = default;
-    Quaternion(float _x, float _y, float _z, float _w) : x(_x), y(_x), z(_z), w(_w) {}
+    Quaternion(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
 
     static Quaternion FromEuler(const Vector3D& euler)
     {
@@ -210,18 +210,6 @@ public:
     //Vector4D& operator/=(const float& a); 
 };
 
-class  Transform
-{
-public:
-    Transform() = default; 
-    Transform(Vector3D _pos, Vector3D _eulerRot, Vector3D _scale); 
-    ~Transform() = default; 
-
-    Vector3D pos;
-    Vector3D eulerRot;
-    Vector3D scale;
-};
-
 class  Mat4 {
 public:
     Mat4(float e00, float e01, float e02, float e03,
@@ -252,6 +240,7 @@ public:
     static Mat4 RotationX(float angle);
     static Mat4 RotationY(float angle);
     static Mat4 RotationZ(float angle);
+    static Mat4 FromQuaternion(const Quaternion& q);
     Mat4 InvertMatrix();
     Mat4 Transpose() const;
     float* TransposeData() const;

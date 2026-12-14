@@ -27,4 +27,6 @@ public:
 
     virtual void BindPipeline(IPipeline* pipeline) = 0;
     virtual void DrawIndexed(uint32_t  indexCount) = 0;
+    
+    virtual void PushConstant(IPipeline* pipeline, uint32_t offset, uint32_t size, const void* value) = 0;
 };

@@ -80,13 +80,14 @@ void Renderer::Draw(Window& window, Scene& scene)
     uint32_t imageIndex = swapChain->AcquireNextImage();
     uint32_t frame      = swapChain->GetCurrentFrame();
 
-    UniformBufferObject ubo{};
-    ubo.model = GpuMat4(scene.modelMatrix.Transpose());
-    ubo.view  = GpuMat4(scene.camera.GetViewMatrix().Transpose());
-    Mat4 proj = scene.camera.GetProjectionMatrix();
+    UniformBufferObject cameraUbo{};
+
+    cameraUbo.view  = GpuMat4(scene.renderList.view.Transpose());
+    Mat4 proj = scene.renderList.projection;
     proj.data[5] *= -1.0f;
-    ubo.proj  = GpuMat4(proj.Transpose());
-    uniformBuffers[frame]->Upload(&ubo, sizeof(ubo));
+    cameraUbo.proj  = GpuMat4(proj.Transpose());
+        
+    uniformBuffers[frame]->Upload(&cameraUbo, sizeof(cameraUbo));
 
     commandList->Begin(frame);
     renderPass->Begin(commandList, framebuffer, imageIndex);
@@ -95,7 +96,18 @@ void Renderer::Draw(Window& window, Scene& scene)
     commandList->SetScicors(0, 0, window.GetWidth(), window.GetHeight());
 
     commandList->BindPipeline(pipeline);
-    scene.mesh->Draw(scene.material, commandList);
+    
+    for (auto drawItem : scene.renderList.draws)
+    {
+        GpuMat4 modelMatrix(drawItem.world.Transpose());
+        
+        uint32_t offset = 0;
+        uint32_t size = sizeof(GpuMat4);
+
+        commandList->PushConstant(pipeline, offset, size, modelMatrix.data);
+        
+        drawItem.mesh->Draw(drawItem.material, commandList);
+    }
 
     renderPass->End(commandList);
     commandList->End();

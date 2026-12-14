@@ -1,6 +1,6 @@
 #include "../Include/RHI/VulkanCommandList.h"
 #include "../Include/RHI/VulkanBuffer.h"
-#include "../Include/RHI/VulkanPipeline.h"
+#include "RHI/VulkanPipeline.h"
 
 void VulkanCommandList::Create(IDevice* device)
 {
@@ -105,4 +105,11 @@ void VulkanCommandList::BindPipeline(IPipeline* pipeline)
 void VulkanCommandList::DrawIndexed(uint32_t indexCount)
 {
     vkCmdDrawIndexed(commandBuffers[currentFrame], indexCount, 1, 0, 0, 0);
+}
+
+void VulkanCommandList::PushConstant(IPipeline* pipeline, uint32_t offset, uint32_t size, const void* value)
+{
+    VulkanPipeline* vkPipeline = static_cast<VulkanPipeline*>(pipeline);
+    
+    vkCmdPushConstants(commandBuffers[currentFrame], vkPipeline->GetPipelineLayout(), VK_SHADER_STAGE_VERTEX_BIT, offset, size, value);
 }

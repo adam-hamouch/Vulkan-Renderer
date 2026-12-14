@@ -19,4 +19,7 @@ public:
 
 protected:
     std::shared_ptr<IModel> model;
+    
+    IBuffer* vertexBuffer = nullptr;
+    IBuffer* indexBuffer  = nullptr;
 };

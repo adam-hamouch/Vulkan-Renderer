@@ -86,6 +86,20 @@ Mat4 Mat4::RotationZ(float angle)
         0, 0, 0, 1);
 }
 
+// Matrice de rotation d'un quaternion unitaire, au format row-major / vecteurs colonnes
+// (même convention que RotationX/Y/Z et SetTranslation).
+Mat4 Mat4::FromQuaternion(const Quaternion& q)
+{
+    const float xx = q.x * q.x, yy = q.y * q.y, zz = q.z * q.z;
+    const float xy = q.x * q.y, xz = q.x * q.z, yz = q.y * q.z;
+    const float wx = q.w * q.x, wy = q.w * q.y, wz = q.w * q.z;
+
+    return Mat4(1.f - 2.f * (yy + zz), 2.f * (xy - wz),       2.f * (xz + wy),       0.f,
+                2.f * (xy + wz),       1.f - 2.f * (xx + zz), 2.f * (yz - wx),       0.f,
+                2.f * (xz - wy),       2.f * (yz + wx),       1.f - 2.f * (xx + yy), 0.f,
+                0.f,                   0.f,                   0.f,                   1.f);
+}
+
 Mat4 Mat4::InvertMatrix()
 {
     Mat4 result = result.Identity();
@@ -254,10 +268,10 @@ Vector3D Mat4::operator*(const Vector3D& other) const
 
 Vector4D Mat4::operator*(const Vector4D& v) const
 {
-    float x = data[0] * v.x + data[4] * v.y + data[8] * v.z + data[12] * v.w;
-    float y = data[1] * v.x + data[5] * v.y + data[9] * v.z + data[13] * v.w; 
-    float z = data[2] * v.x + data[6] * v.y + data[10] * v.z + data[14] * v.w;
-    float w = data[3] * v.x + data[7] * v.y + data[11] * v.z + data[15] * v.w; 
+    float x = data[0] * v.x + data[1] * v.y + data[2] * v.z + data[3] * v.w;
+    float y = data[4] * v.x + data[5] * v.y + data[6] * v.z + data[7] * v.w; 
+    float z = data[8] * v.x + data[9] * v.y + data[10] * v.z + data[11] * v.w;
+    float w = data[12] * v.x + data[13] * v.y + data[14] * v.z + data[15] * v.w; 
 
     if (w != 0.0f) {
         x /= w;
@@ -296,9 +310,9 @@ Mat4 Mat4::TRS(Vector3D pos, Vector3D rot, Vector3D scale)
 Vector3D Mat4::TransformDirection(const Mat4& matrix, const Vector3D& direction)
 {
     Vector3D result;
-    result.x = matrix.data[0] * direction.x + matrix.data[4] * direction.y + matrix.data[8] * direction.z;
-    result.y = matrix.data[1] * direction.x + matrix.data[5] * direction.y + matrix.data[9] * direction.z;
-    result.z = matrix.data[2] * direction.x + matrix.data[6] * direction.y + matrix.data[10] * direction.z;
+    result.x = matrix.data[0] * direction.x + matrix.data[1] * direction.y + matrix.data[2] * direction.z;
+    result.y = matrix.data[4] * direction.x + matrix.data[5] * direction.y + matrix.data[6] * direction.z;
+    result.z = matrix.data[8] * direction.x + matrix.data[9] * direction.y + matrix.data[10] * direction.z;
     return result;
 }
 

@@ -4,7 +4,6 @@
 
 struct UniformBufferObject
 {
-    GpuMat4 model;
     GpuMat4 view;
     GpuMat4 proj;
 };

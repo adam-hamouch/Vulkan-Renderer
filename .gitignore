@@ -9,7 +9,6 @@
 *.slo
 *.lo
 *.o
-*.obj
 
 # Precompiled Headers
 *.gch
@@ -59,9 +58,6 @@ cmake-build-debug/
 cmake-build-release/
 cmake-build-*/
 build/
-
-# Compiled shaders
-*.spv
 
 # VS/Rider
 .idea/

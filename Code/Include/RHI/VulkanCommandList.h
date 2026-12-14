@@ -22,6 +22,8 @@ public:
 
     void BindPipeline(IPipeline* pipeline) override;
     void DrawIndexed(uint32_t indexCount) override;
+    
+    void PushConstant(IPipeline* pipeline, uint32_t offset, uint32_t size, const void* value) override;
 
     VkCommandBuffer GetCommandBuffer() const { return commandBuffers[currentFrame]; }
     uint32_t        GetCurrentFrame()  const { return currentFrame; }
