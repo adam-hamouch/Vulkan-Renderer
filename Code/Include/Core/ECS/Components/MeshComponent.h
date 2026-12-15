@@ -3,5 +3,5 @@
 
 struct MeshComponent
 {
-    IMesh* mesh;  
+    std::shared_ptr<IMesh> mesh;  
 };

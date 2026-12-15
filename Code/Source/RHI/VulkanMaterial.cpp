@@ -6,8 +6,10 @@
 #include "../Include/RHI/VulkanPipeline.h"
 #include "../Include/RHI/VulkanCommandList.h"
 
-void VulkanMaterial::Create(IDevice* rhiDevice, MaterialDesc desc)
+void VulkanMaterial::Create(std::string name, IDevice* rhiDevice, MaterialDesc desc)
 {
+    materialName = name;
+    
     materialDesc = desc;
     device = static_cast<VulkanDevice*>(rhiDevice)->GetDevice();
 

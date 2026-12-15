@@ -17,6 +17,6 @@ void RenderSystem::Update(World* world, FrameContext* ctx)
     
     world->Each<MeshComponent, MaterialComponent, TransformComponent>([&](Entity, MeshComponent& meshComponent, MaterialComponent& materialComponent, TransformComponent& transform)
     {
-        ctx->scene->renderList.draws.push_back({meshComponent.mesh, materialComponent.material, transform.modelMatrix});
+        ctx->scene->renderList.draws.push_back({meshComponent.mesh.get(), materialComponent.material.get(), transform.modelMatrix});
     });
 }

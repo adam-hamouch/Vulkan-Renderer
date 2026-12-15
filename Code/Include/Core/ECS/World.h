@@ -90,6 +90,13 @@ struct World
         GetSet<T>().Remove(e);
     }
     
+    void Clear()
+    {
+        components.clear(); // libere tous les composants (et leurs shared_ptr)
+        generations.clear();
+        freelist.clear();
+    }
+
     bool IsAlive(Entity e)
     {
         return e.generation == generations[e.index];

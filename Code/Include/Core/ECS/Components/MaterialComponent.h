@@ -3,5 +3,5 @@
 
 struct MaterialComponent
 {
-    IMaterial* material;
+    std::shared_ptr<IMaterial> material;
 };

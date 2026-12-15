@@ -32,6 +32,8 @@ private:
         if constexpr (std::is_same_v<T, ITexture>) return textures;
         else if constexpr (std::is_same_v<T, IShader>) return shaders;
         else if constexpr (std::is_same_v<T, IModel>) return models;
+        else if constexpr (std::is_same_v<T, IMesh>) return meshes;
+        else if constexpr (std::is_same_v<T, IMaterial>) return materials;
         else static_assert(sizeof(T) == 0, "Type de ressource non gere par ResourcesManager");
     }
 
@@ -40,4 +42,6 @@ private:
     ResourceCache<ITexture> textures;
     ResourceCache<IShader>  shaders;
     ResourceCache<IModel>   models;
+    ResourceCache<IMesh>   meshes;
+    ResourceCache<IMaterial>   materials;
 };

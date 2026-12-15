@@ -6,7 +6,7 @@
 class VulkanMaterial : public IMaterial
 {
 public:
-    void Create(IDevice* device, MaterialDesc desc) override;
+    void Create(std::string name, IDevice* device, MaterialDesc desc) override;
     void Destroy() override;
 
     void Bind(ICommandList* cmdList) override;

@@ -28,11 +28,9 @@ void Scene::Load(Renderer& renderer)
     
     std::shared_ptr<ITexture> texture = renderer.GetResourcesManager()->Load<ITexture>("../../Ressources/Textures/viking_room.png");
 
-    IMaterial* material = renderer.GetRHI()->CreateMaterial();
-    material->Create(renderer.GetDevice(), {texture, nullptr, renderer.GetSampler(), renderer.GetPipeline(), renderer.GetUniformBuffers()});
+    std::shared_ptr<IMaterial> material = renderer.GetResourcesManager()->Load<IMaterial, MaterialDesc>("VikingMaterial", {texture, nullptr, renderer.GetSampler(), renderer.GetPipeline(), renderer.GetUniformBuffers()});
     
-    IMesh* mesh = renderer.GetRHI()->CreateMesh();
-    mesh->Create(renderer.GetDevice(), "../../Ressources/Models/viking_room.obj", renderer.GetResourcesManager());
+    std::shared_ptr<IMesh> mesh = renderer.GetResourcesManager()->Load<IMesh>("../../Ressources/Models/viking_room.obj");
     
     Entity viking = world.Create();
     world.Add<TransformComponent>(viking, TransformComponent());
@@ -52,13 +50,6 @@ void Scene::Update(std::vector<std::unique_ptr<ISystem>>& systems, Window& windo
 
 void Scene::Unload(Renderer& renderer)
 {
-    world.Each<MeshComponent>([&](Entity, MeshComponent& mesh)
-    {
-        renderer.GetRHI()->Destroy(mesh.mesh);
-    });
-    
-    world.Each<MaterialComponent>([&](Entity, MaterialComponent& material)
-    {
-        renderer.GetRHI()->Destroy(material.material);
-    });
+    renderList.draws.clear();
+    world.Clear();
 }
