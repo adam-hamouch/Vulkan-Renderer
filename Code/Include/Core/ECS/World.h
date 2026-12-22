@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <algorithm>
 #include <typeindex>
 #include <memory>
 #include <unordered_map>
@@ -95,6 +96,19 @@ struct World
         components.clear(); // libere tous les composants (et leurs shared_ptr)
         generations.clear();
         freelist.clear();
+    }
+
+    // Liste de toutes les entites vivantes (utilisee par l'editeur pour la hierarchie)
+    std::vector<Entity> GetEntities() const
+    {
+        std::vector<Entity> result;
+        result.reserve(generations.size());
+        for (uint32_t i = 0; i < generations.size(); i++)
+        {
+            if (std::find(freelist.begin(), freelist.end(), i) == freelist.end())
+                result.push_back(Entity{ i, generations[i] });
+        }
+        return result;
     }
 
     bool IsAlive(Entity e)

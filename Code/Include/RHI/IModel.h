@@ -7,9 +7,10 @@ struct Vertex
     Vector3D pos;
     Vector3D color;
     Vector2D texCoord;
+    Vector3D normal;
 
     bool operator==(const Vertex& other) const {
-        return pos == other.pos && color == other.color && texCoord == other.texCoord;
+        return pos == other.pos && color == other.color && texCoord == other.texCoord && normal == other.normal;
     }
 };
 

@@ -55,10 +55,24 @@ target_include_directories(VulkanRenderer PUBLIC
 #   3. Lib dans Libs/ via add_subdirectory :
 #      target_link_libraries(VulkanRenderer PRIVATE NomDeLaLib)
 # ─────────────────────────────────────────────────────────────────────────────
+# Dear ImGui (branche docking) + backends GLFW / Vulkan
+add_library(imgui STATIC
+        Libs/imgui/imgui.cpp
+        Libs/imgui/imgui_draw.cpp
+        Libs/imgui/imgui_tables.cpp
+        Libs/imgui/imgui_widgets.cpp
+        Libs/imgui/imgui_demo.cpp
+        Libs/imgui/backends/imgui_impl_glfw.cpp
+        Libs/imgui/backends/imgui_impl_vulkan.cpp)
+target_include_directories(imgui PUBLIC Libs/imgui Libs/imgui/backends)
+target_link_libraries(imgui PUBLIC Vulkan::Vulkan glfw)
+target_compile_features(imgui PUBLIC cxx_std_17)
+
 target_link_libraries(VulkanRenderer PRIVATE
     Vulkan::Vulkan
-    glfw 
+    glfw
     MATHS
+    imgui
     # Ajouter ici les prochaines libs :
     # glm          (si packagée, sinon header-only dans Code/Include/)
     # ImGui        (debug UI, a ajouter quand tu veux un overlay de debug)

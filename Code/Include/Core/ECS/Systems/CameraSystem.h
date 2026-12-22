@@ -12,4 +12,5 @@ public:
 private :
     void SetViewMatrix(CameraComponent* camera, const TransformComponent& transform);
     void SetProjectionMatrix(Window* window, CameraComponent* camera);
+    void RotateCamera(CameraComponent* camera, TransformComponent* transform);
 };

@@ -6,8 +6,10 @@ void TransformSystem::Update(World* world, FrameContext* ctx)
 {
     world->Each<TransformComponent>([&](Entity, TransformComponent& transform)
     {
-        transform.modelMatrix = Mat4::SetTranslation(transform.position)
+        transform.localMatrix = Mat4::SetTranslation(transform.position)
                                   * Mat4::FromQuaternion(transform.rotation)
                                   * Mat4::SetScale(transform.scale);
+        
+        transform.modelMatrix = transform.localMatrix; 
     });
 }

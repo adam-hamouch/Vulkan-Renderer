@@ -156,6 +156,13 @@ public:
             w /= mag;
         }
     }
+    
+    Vector3D Rotate(const Vector3D& v)
+    {
+        Vector3D qv{ x, y, z };
+        Vector3D t = Vector3D::CrossProduct(qv, v) * 2.f;
+        return v + t * w + Vector3D::CrossProduct(qv, t);
+    }
 
     Quaternion operator*(const Quaternion& q) const
     {

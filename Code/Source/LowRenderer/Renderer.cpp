@@ -50,7 +50,8 @@ void Renderer::Init(Window& window)
     pipelineDesc.layout.attributes = {
         {0, VertexFormat::Float3, offsetof(Vertex, pos)},
         {1, VertexFormat::Float3, offsetof(Vertex, color)},
-        {2, VertexFormat::Float2, offsetof(Vertex, texCoord)}
+        {2, VertexFormat::Float2, offsetof(Vertex, texCoord)},
+        {3, VertexFormat::Float3, offsetof(Vertex, normal)}
     };
     pipelineDesc.topology    = PrimitiveTopology::TriangleList;
     pipelineDesc.polygonMode = PolygonMode::Fill;
@@ -80,14 +81,20 @@ void Renderer::Draw(Window& window, Scene& scene)
     uint32_t imageIndex = swapChain->AcquireNextImage();
     uint32_t frame      = swapChain->GetCurrentFrame();
 
-    UniformBufferObject cameraUbo{};
+    UniformBufferObject ubo{};
 
-    cameraUbo.view  = GpuMat4(scene.renderList.view.Transpose());
+    ubo.view  = GpuMat4(scene.renderList.view.Transpose());
     Mat4 proj = scene.renderList.projection;
     proj.data[5] *= -1.0f;
-    cameraUbo.proj  = GpuMat4(proj.Transpose());
+    ubo.proj  = GpuMat4(proj.Transpose());
         
-    uniformBuffers[frame]->Upload(&cameraUbo, sizeof(cameraUbo));
+    if (scene.renderList.directionalLights.size() > 0)
+        ubo.directionalLight = scene.renderList.directionalLights[0];
+    
+    //ubo.dirLightCount = scene.renderList.directionalLights.size();
+    //ubo.directionalLights.data = scene.renderList.directionalLights;
+    
+    uniformBuffers[frame]->Upload(&ubo, sizeof(ubo));
 
     commandList->Begin(frame);
     renderPass->Begin(commandList, framebuffer, imageIndex);
@@ -108,6 +115,9 @@ void Renderer::Draw(Window& window, Scene& scene)
         
         drawItem.mesh->Draw(drawItem.material, commandList);
     }
+
+    if (uiRenderCallback)
+        uiRenderCallback(commandList);
 
     renderPass->End(commandList);
     commandList->End();

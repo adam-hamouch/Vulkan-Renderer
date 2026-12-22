@@ -1,8 +1,18 @@
 #version 450
 
+// ATTENTION : meme ordre de champs que dans Scene.h et shader.frag
+// (alignement std140, explications dans shader.frag)
+struct DirectionalLight
+{
+    vec3  color;
+    float intensity;
+    vec3  direction;
+};
+        
 layout(binding = 0) uniform UniformBufferObject {
     mat4 view;
     mat4 proj;
+    DirectionalLight directionalLight;
 } ubo;
 
 layout(push_constant, std430) uniform pc {
@@ -12,12 +22,18 @@ layout(push_constant, std430) uniform pc {
 layout(location = 0) in vec3 inPosition;
 layout(location = 1) in vec3 inColor;
 layout(location = 2) in vec2 inTexCoord;
+layout(location = 3) in vec3 inNormal;
 
 layout(location = 0) out vec3 fragColor;
 layout(location = 1) out vec2 fragTexCoord;
+layout(location = 2) out vec3 normal;
+layout(location = 3) out vec3 fragPosition;
 
-void main() {
+void main() 
+{
     gl_Position = ubo.proj * ubo.view * model * vec4(inPosition, 1.0);
+    normal = mat3(transpose(inverse(model))) * inNormal;
+    fragPosition = vec3(model * vec4(inPosition, 1.0));
     fragColor = inColor;
     fragTexCoord = inTexCoord;
 }

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "maths/includes/Math.h"
 
-class TransformComponent
+struct TransformComponent
 {
 public:
     
@@ -10,4 +10,5 @@ public:
     Vector3D scale{ 1.f, 1.f, 1.f };
     
     Mat4 modelMatrix = Mat4::Identity();
+    Mat4 localMatrix = Mat4::Identity();
 };
